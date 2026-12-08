@@ -15,6 +15,7 @@
 | `<app>/index.html` | アプリのページ（`kattoko/`・`mataiko/`・`onedari/`・`kozukai/`） |
 | `<app>/screens/1〜3.jpg` | アプリのページのスクリーンショット（幅540px・JPEG） |
 | `support/index.html` | 共通のサポート窓口 |
+| `share/index.html` / `share/qr.png` | サイトを紹介するQRコードのページ（人に画面を見せる用） |
 | `privacy/index.html` | このサイト自体のプライバシー |
 
 ## アプリのページを足すとき
@@ -60,3 +61,12 @@
 
 - 枠は `<li class="app-card ... is-soon" data-soon="<slug>">`。ボタンの代わりに `<span class="soon-badge">近日公開</span>`
 - 公開したら `apps.json` にそのアプリを足すだけで、この枠は自動で消えて通常の枠に替わる（あとで `index.html` からも消しておく）
+
+## QRコードのページ（/share/）
+
+ごろごろ日和をその場で紹介するための、QRコードだけのページ。どのページのヘッダーにも、右端にQRのアイコン（`nav-qr`）から入れる。
+
+- QRの中身は `https://gorogorobiyori.github.io/` そのもの（生成サイトの転送用URLになる「動的QR」は使わない）。差し替えたら、カメラで読んで確かめる
+- ダークモードでも白地に黒のまま（白黒を逆にすると読めないカメラがある）
+- 「LINEなどで送る」は端末の共有メニューを開く。共有メニューがない端末では「URLをコピー」になる（`assets/site.js`）
+- 新しいページを作るときは、ヘッダーの `<nav class="site-nav">` に `nav-qr` のリンクも入れる。スマホの幅では、メニューは最後の2つ（サポートとQR）だけ出る

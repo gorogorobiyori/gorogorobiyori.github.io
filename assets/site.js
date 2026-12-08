@@ -85,3 +85,32 @@
     })
     .catch(function () { /* 予備の一覧をそのまま見せる */ });
 })();
+
+/*
+  QRコードのページの「LINEなどで送る」ボタン（data-share）。
+  スマホでは端末の共有メニューを開く。共有メニューがない端末（パソコンなど）では、URLのコピーにする。
+  どちらもできなければ、ボタンは出さない（hidden のまま）。
+*/
+(function () {
+  "use strict";
+
+  var button = document.querySelector("[data-share]");
+  if (!button) return;
+  var url = "https://gorogorobiyori.github.io/";
+
+  if (navigator.share) {
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.share({ title: "ごろごろ日和", url: url }).catch(function () { /* 閉じただけ */ });
+    });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    button.textContent = "URLをコピー";
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(url).then(function () {
+        button.textContent = "コピーしました";
+        setTimeout(function () { button.textContent = "URLをコピー"; }, 2000);
+      });
+    });
+  }
+})();
