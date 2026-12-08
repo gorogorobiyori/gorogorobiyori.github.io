@@ -60,7 +60,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .section .lead { color: var(--sub); margin: 0 0 28px; }
 
 /* ヘッダー・フッター */
-.site-header { padding: 14px 0; }
+/* ヘッダーはスクロールしても上に残す。背景は少し透かす（ぼかしに対応しない端末では、ほぼ不透明の背景色のまま） */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+/* ページ内のリンク（できること・よくある質問など）で飛んだとき、見出しがヘッダーに隠れないように */
+html { scroll-padding-top: 72px; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .04em; }
 .brand-mark { width: 24px; height: 24px; flex: none; }
@@ -201,3 +210,6 @@ button.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .share .qr { box-shadow: none; }
 }
+
+/* フッターのリンク（トップへ・プライバシー）。どのページも同じ並び */
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }

@@ -21,7 +21,7 @@
 ## site.css・site.js を変えたとき
 
 GitHub Pages は CSS・JS を10分ほど端末にキャッシュさせるので、新しいページと古い CSS が混ざって崩れることがある（2026-12-08、ヘッダーのQRアイコンを足したとき、スマホでサポートとQRが消えた）。
-site.css・site.js を変えたら、ポータルの全ページ（トップ・アプリのページ・サポート・プライバシー・`share/`）の `?v=` を同じ日付に上げる。
+site.css・site.js を変えたら、ポータルの全ページ（トップ・アプリのページ・サポート・プライバシー・`share/`）の `?v=` を同じ日付に上げる（同じ日に2回目なら `2026120802` のように末尾に番号を足す）。
 
 ```bash
 grep -rl 'site\.css?v=' --include=index.html . | xargs sed -i '' -E 's/(site\.(css|js))\?v=[0-9]+/\1?v=YYYYMMDD/g'
