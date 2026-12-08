@@ -11,12 +11,21 @@
 |---|---|
 | `index.html` | トップ（屋号・アプリ一覧・大事にしていること） |
 | `apps.json` | アプリ一覧。トップ、各アプリの「ほかのアプリ」、アプリ内のクロスプロモーションが読む |
-| `assets/site.css` / `assets/site.js` | ポータル共通の見た目と、apps.json からカードを並べる処理（招待用の invite.css / invite.js とは別） |
+| `assets/site.css` / `assets/site.js` | ポータル共通の見た目と、apps.json からカードを並べる処理（招待用の invite.css / invite.js とは別）。各ページは `?v=<日付>` を付けて読む |
 | `<app>/index.html` | アプリのページ（`kattoko/`・`mataiko/`・`onedari/`・`kozukai/`） |
 | `<app>/screens/1〜3.jpg` | アプリのページのスクリーンショット（幅540px・JPEG） |
 | `support/index.html` | 共通のサポート窓口 |
 | `share/index.html` / `share/qr.png` | サイトを紹介するQRコードのページ（人に画面を見せる用） |
 | `privacy/index.html` | このサイト自体のプライバシー |
+
+## site.css・site.js を変えたとき
+
+GitHub Pages は CSS・JS を10分ほど端末にキャッシュさせるので、新しいページと古い CSS が混ざって崩れることがある（2026-12-08、ヘッダーのQRアイコンを足したとき、スマホでサポートとQRが消えた）。
+site.css・site.js を変えたら、ポータルの全ページ（トップ・アプリのページ・サポート・プライバシー・`share/`）の `?v=` を同じ日付に上げる。
+
+```bash
+grep -rl 'site\.css?v=' --include=index.html . | xargs sed -i '' -E 's/(site\.(css|js))\?v=[0-9]+/\1?v=YYYYMMDD/g'
+```
 
 ## アプリのページを足すとき
 
