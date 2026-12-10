@@ -17,6 +17,7 @@
 | `support/index.html` | 共通のサポート窓口 |
 | `share/index.html` / `share/qr.png` | サイトを紹介するQRコードのページ（人に画面を見せる用） |
 | `privacy/index.html` | このサイト自体のプライバシー |
+| `<app>/legal/` | アプリのプライバシーポリシー・利用規約・特定商取引法に基づく表記(`index.html`・`privacy.html`・`terms.html`・`tokushoho.html`)。旧置き場`ryoswalker.github.io/<app>-legal/`から引っ越し(カットコは1.4で、2026-12-10)。旧ページは同じファイル名でここへ転送する。公開済みアプリとApp Store ConnectがURLを持つので動かさない |
 
 ## site.css・site.js を変えたとき
 
